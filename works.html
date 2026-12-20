@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b201a">
+  <title>Первые работы | MARIA K.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="works.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="works.js"></script>
+</head>
+<body class="works-page">
+  <header class="works-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Навигация по работам">
+      <div class="container-fluid works-width nav-shell">
+        <a class="navbar-brand return-link" href="index.html"><span class="return-circle" aria-hidden="true">←</span>Вернуться на сайт</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#worksNav" aria-controls="worksNav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+        <div class="collapse navbar-collapse" id="worksNav">
+          <ul class="navbar-nav">
+            <li class="nav-item nav-center"><a class="nav-link active" href="#works" aria-current="location">Работы</a></li>
+            <li class="nav-item nav-right"><a class="nav-link" id="chooseLab" href="#lab-list">Выбрать лабораторную работу</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="works-section works-width" id="works">
+      <div class="works-heading">
+        <h1>Мои первые <em>работы</em></h1>
+        <p>Мои первые сайты и практические работы по HTML, CSS и JavaScript</p>
+      </div>
+      <div id="workCarousel" class="carousel slide" data-bs-interval="false" data-bs-touch="true" aria-roledescription="карусель" aria-label="Мои первые работы">
+        <div class="carousel-inner">
+      <div class="carousel-item active" data-work-index="0">
+        <article class="card work-card">
+          <div class="work-preview preview-pair"><button type="button" class="preview-image" aria-label="Увеличить: Обязанности домашнего кота: начало страницы"><img class="work-screenshot" src="works-previews/laba1z1-focus.webp" alt="Обязанности домашнего кота: начало страницы" width="1363" height="560" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button><button type="button" class="preview-image" aria-label="Увеличить: Фотография питомца на HTML-странице"><img class="work-screenshot" src="works-previews/laba1z1-photo.webp" alt="Фотография питомца на HTML-странице" width="530" height="512" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №1 <span>·</span> Основное задание <span>·</span> HTML</p>
+              <h2 class="card-title">Обязанности домашнего кота</h2>
+              <p class="card-text">Моя первая HTML-страница с юмористическим рассказом о жизни домашних котов. Здесь я познакомилась со структурой HTML-документа, разными уровнями заголовков, нумерованными списками, форматированием текста и добавлением изображений и ссылок.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba1z1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="1">
+        <article class="card work-card">
+          <div class="work-preview preview-pair"><button type="button" class="preview-image" aria-label="Увеличить: Минск: начало страницы"><img class="work-screenshot" src="works-previews/laba1-2-opening.webp" alt="Минск: начало страницы" width="1363" height="670" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button><button type="button" class="preview-image" aria-label="Увеличить: Фотография театра на странице о Минске"><img class="work-screenshot" src="works-previews/laba1-2-photo.webp" alt="Фотография театра на странице о Минске" width="548" height="710" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №1 <span>·</span> Дополнительное задание <span>·</span> HTML</p>
+              <h2 class="card-title">Минск: город, в котором я живу</h2>
+              <p class="card-text">Информационная страница о Минске, городе, в котором я живу. Я собрала материалы об истории столицы, её достопримечательностях и современной жизни, выделила тематические разделы и оформила текст с помощью базовых возможностей HTML.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba1-2/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="2">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Сравнительная таблица автомобилей с фотографиями"><img class="work-screenshot" src="works-previews/laba2-1-focus.webp" alt="Сравнительная таблица автомобилей с фотографиями" width="1363" height="765" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №2–3 <span>·</span> Основное задание <span>·</span> Табличная вёрстка</p>
+              <h2 class="card-title">Сравнение автомобилей</h2>
+              <p class="card-text">На этой странице я сравнила автомобили Lamborghini, VOYAH и Jaguar по стоимости и основным техническим характеристикам. Для наглядного представления информации использовала таблицы, изображения моделей, списки и ссылки на официальные сайты производителей.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba2-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="3">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Каталог Mercedes-Benz с фотографиями трёх автомобилей"><img class="work-screenshot" src="works-previews/laba2-2-focus.webp" alt="Каталог Mercedes-Benz с фотографиями трёх автомобилей" width="1213" height="608" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №2–3 <span>·</span> Дополнительное задание <span>·</span> Вёрстка DIV</p>
+              <h2 class="card-title">Mercedes-Benz</h2>
+              <p class="card-text">Сайт, посвящённый истории Mercedes-Benz и трём моделям марки. Я разработала структуру страницы с навигацией, каталогом, подробными карточками автомобилей и сравнением их характеристик, используя блочную вёрстку на основе DIV.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba2-2/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="4">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Палитра CSS-селекторов"><img class="work-screenshot" src="works-previews/laba4-1-focus.webp" alt="Палитра CSS-селекторов" width="820" height="565" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №4 <span>·</span> Основное задание <span>·</span> Селекторы CSS</p>
+              <h2 class="card-title">Палитра селекторов</h2>
+              <p class="card-text">Работа, в которой я изучила способы обращения к элементам HTML через CSS. На примере заголовков, ссылок, списков, отдельных блоков и формы применила селекторы тегов, классов, идентификаторов и вложенных элементов.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba4-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="5">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Пример позиционирования элементов"><img class="work-screenshot" src="works-previews/laba5-1-focus.webp" alt="Пример позиционирования элементов" width="365" height="905" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №5 <span>·</span> Основное задание <span>·</span> Позиционирование</p>
+              <h2 class="card-title">Позиционирование элементов</h2>
+              <p class="card-text">В этом макете я познакомилась с различными способами позиционирования элементов: static, relative, absolute и fixed. Училась управлять расположением блоков на странице, их смещением и порядком наложения с помощью свойства z-index.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba5-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="6">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Цветная сетка CSS Grid"><img class="work-screenshot" src="works-previews/laba6-z1-focus.webp" alt="Цветная сетка CSS Grid" width="1240" height="750" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №6 <span>·</span> Основное задание <span>·</span> CSS Grid</p>
+              <h2 class="card-title">Геометрия сетки</h2>
+              <p class="card-text">Макет из цветных блоков, расположенных в сетке CSS Grid. Я научилась задавать размеры строк и столбцов, объединять ячейки, изменять порядок расположения элементов и создавать более сложные композиции без использования таблиц.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba6-z1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="7">
+        <article class="card work-card">
+          <div class="work-preview preview-console"><div class="console-shot"><img class="work-screenshot" src="works-previews/laba7_z1.webp" alt="HTML-страница с задачами JavaScript" width="1363" height="936" loading="eager" decoding="async"><div class="console-panel" aria-label="Фрагмент реального вывода консоли"><div class="console-head"><span class="console-dot"></span><span>Вывод консоли</span><code>script.js</code></div><div class="console-output"><div class="console-line">9</div><div class="console-line">true</div><div class="console-line">12</div><div class="console-line">true</div><div class="console-line">20</div><div class="console-line">o</div><div class="console-line">hello</div><div class="console-line">true</div><div class="console-line">HiHi</div><div class="console-line">Hello</div></div></div></div></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №7 <span>·</span> Основное задание <span>·</span> JavaScript</p>
+              <h2 class="card-title">Первые скрипты</h2>
+              <p class="card-text">Серия практических задач, с которых началось моё знакомство с JavaScript. В работе я использовала числа, строки, массивы, объекты и функции для обработки данных. Результаты выполнения каждого задания выводятся в консоль разработчика.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba7_z1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="8">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Интерактивный список дел"><img class="work-screenshot" src="works-previews/laba8-1-focus.webp" alt="Интерактивный список дел" width="524" height="510" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №8 <span>·</span> Основное задание <span>·</span> DOM</p>
+              <h2 class="card-title">Список дел</h2>
+              <p class="card-text">Интерактивный список дел, который работает без перезагрузки страницы. Я научилась создавать и удалять элементы через DOM, добавлять обработчики событий, отмечать выполненные задачи и переключаться между различными вариантами фильтрации.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba8-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="9">
+        <article class="card work-card">
+          <div class="work-preview preview-console"><div class="console-shot"><img class="work-screenshot" src="works-previews/laba9-1.webp" alt="HTML-страница с асинхронными запросами" width="1363" height="936" loading="eager" decoding="async"><div class="console-panel" aria-label="Фрагмент реального вывода консоли"><div class="console-head"><span class="console-dot"></span><span>Вывод консоли</span><code>script.js</code></div><div class="console-output"><div class="console-line">Первая задача выполнена</div><div class="console-line">Вторая задача выполнена</div><div class="console-line">Третья задача выполнена</div><div class="console-line">sunt aut facere repellat provident occaecati excepturi optio reprehenderit</div><div class="console-line">qui est esse</div><div class="console-line">ea molestias quasi exercitationem repellat qui ipsa sit aut</div></div></div></div></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №9 <span>·</span> Основное задание <span>·</span> Асинхронный JavaScript</p>
+              <h2 class="card-title">Асинхронные запросы</h2>
+              <p class="card-text">В этой работе я изучила асинхронное выполнение кода с помощью async/await. Последовательно запускаются функции, имитирующие выполнение задач, а запросы через fetch получают данные внешнего API. Результаты отображаются в консоли браузера.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba9-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="10">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Форма и список дел jQuery"><img class="work-screenshot" src="works-previews/laba10-1-focus.webp" alt="Форма и список дел jQuery" width="690" height="370" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №10 <span>·</span> Основное задание <span>·</span> jQuery</p>
+              <h2 class="card-title">Список дел и форма</h2>
+              <p class="card-text">Практическая работа с библиотекой jQuery. Я реализовала изменение заголовка и оформления списка, добавление новых пунктов, проверку полей формы и вывод приветствия без перезагрузки страницы с использованием обработчиков событий.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba10-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+      <div class="carousel-item" data-work-index="11">
+        <article class="card work-card">
+          <div class="work-preview preview-single"><button type="button" class="preview-image" aria-label="Увеличить: Адаптивная новостная сетка Bootstrap"><img class="work-screenshot" src="works-previews/laba11-1-focus.webp" alt="Адаптивная новостная сетка Bootstrap" width="1168" height="440" loading="eager" decoding="async"><span class="preview-zoom">Увеличить <span aria-hidden="true">+</span></span></button></div>
+          <div class="card-body">
+            <div class="work-copy">
+              <p class="work-meta">ЛР №11 <span>·</span> Основное задание <span>·</span> Bootstrap</p>
+              <h2 class="card-title">Адаптивная новостная сетка</h2>
+              <p class="card-text">Адаптивный макет новостной страницы, созданный с использованием Bootstrap. В зависимости от ширины экрана главная новость, посты, рекламный блок и боковая панель меняют расположение, сохраняя удобную структуру на компьютере, планшете и телефоне.</p>
+            </div>
+            <a href="https://marija-uir.github.io/laba11-1/" class="btn work-link" target="_blank" rel="noopener">Открыть работу</a>
+          </div>
+        </article>
+      </div>
+        </div>
+        <div class="carousel-navigation">
+          <button class="carousel-control-prev nav-circle" type="button" data-bs-target="#workCarousel" data-bs-slide="prev" aria-label="Предыдущая работа"><span>Назад</span></button>
+          <div class="carousel-center">
+            <div class="carousel-indicators">
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="0" aria-label="Обязанности домашнего кота" class="active" aria-current="true"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="1" aria-label="Минск: город, в котором я живу"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="2" aria-label="Сравнение автомобилей"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="3" aria-label="Mercedes-Benz"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="4" aria-label="Палитра селекторов"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="5" aria-label="Позиционирование элементов"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="6" aria-label="Геометрия сетки"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="7" aria-label="Первые скрипты"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="8" aria-label="Список дел"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="9" aria-label="Асинхронные запросы"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="10" aria-label="Список дел и форма"></button>
+          <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="11" aria-label="Адаптивная новостная сетка"></button>
+            </div>
+            <span id="workPosition" class="work-position" aria-live="polite">1 / 12</span>
+          </div>
+          <button class="carousel-control-next nav-circle" type="button" data-bs-target="#workCarousel" data-bs-slide="next" aria-label="Следующая работа"><span>Далее</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="lab-list">
+      <div class="works-width">
+        <div class="catalog-heading">
+          <div class="catalog-copy">
+            <h2>Выбрать <em>лабораторную работу</em></h2>
+            <p>Все работы по порядку, от основ HTML до адаптивной вёрстки с Bootstrap</p>
+          </div>
+          <button id="listToggle" class="btn catalog-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#labLinks" aria-expanded="false" aria-controls="labLinks"><span id="listToggleText">Открыть список</span><span class="catalog-plus" aria-hidden="true"></span></button>
+        </div>
+        <div class="collapse" id="labLinks">
+          <div class="row g-3 lab-grid">
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №1</span><h3>HTML</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba1z1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Обязанности домашнего кота</strong><small>Основное задание</small></span>
+              </a>
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba1-2/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Минск: город, в котором я живу</strong><small>Дополнительное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №2–3</span><h3>Таблицы и DIV</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba2-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Сравнение автомобилей</strong><small>Основное задание</small></span>
+              </a>
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba2-2/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Mercedes-Benz</strong><small>Дополнительное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №4</span><h3>Селекторы CSS</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba4-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Палитра селекторов</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №5</span><h3>Позиционирование</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba5-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Позиционирование элементов</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №6</span><h3>CSS Grid</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba6-z1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Геометрия сетки</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №7</span><h3>JavaScript</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba7_z1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Первые скрипты</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №8</span><h3>DOM</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba8-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Список дел</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №9</span><h3>Асинхронность в JS</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba9-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Асинхронные запросы</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №10</span><h3>jQuery</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba10-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Список дел и форма</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-6">
+            <article class="lab-group">
+              <div class="lab-group-heading"><span class="lab-num">ЛР №11</span><h3>Bootstrap</h3></div>
+              <div class="list-group lab-group-links">
+              <a class="list-group-item list-group-item-action lab-link" href="https://marija-uir.github.io/laba11-1/" target="_blank" rel="noopener">
+                <span class="lab-link-copy"><strong>Адаптивная новостная сетка</strong><small>Основное задание</small></span>
+              </a>
+              </div>
+            </article>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="works-footer"><a href="index.html" aria-label="MARIA K. Вернуться на основной сайт"><img src="logo_header.png" alt="MARIA K." width="1662" height="480"></a></footer>
+  <dialog id="previewDialog" class="preview-dialog" aria-labelledby="previewTitle">
+    <div class="preview-dialog-head">
+      <p id="previewTitle"></p>
+      <button type="button" class="preview-close" aria-label="Закрыть скриншот">×</button>
+    </div>
+    <img id="previewLarge" alt="">
+  </dialog>
+</body>
+</html>

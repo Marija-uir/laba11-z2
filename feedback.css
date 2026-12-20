@@ -1,0 +1,685 @@
+/* ЛР №8 — адаптивное меню. Сохраняем фирменный знак и исходную цветовую гамму. */
+.luxe-theme .luxe-header .header-content {
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+.luxe-theme .luxe-header .luxe-nav {
+  position:static;
+  inset:auto;
+  transform:none;
+  margin:0 auto;
+  width:auto;
+  gap:clamp(8px,1.15vw,22px);
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  max-height:none;
+  overflow:visible;
+}
+.luxe-theme .luxe-header .luxe-nav .nav-link {
+  white-space:nowrap;
+  font-size:clamp(11px,.91vw,14px);
+  min-height:unset;
+  padding:10px 2px;
+}
+.luxe-theme .luxe-header .menu-toggle {display:none}
+/* Равные боковые колонки удерживают навигацию строго по центру.
+   Логотип ограничен своей колонкой и не сдвигает ряд ссылок. */
+@media(min-width:1101px) {
+  .luxe-theme .luxe-header .header-content {
+    width:min(1760px,calc(100% - 2 * clamp(22px,3vw,54px)));
+    display:grid;
+    grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+    column-gap:clamp(12px,1.2vw,22px);
+    justify-content:stretch;
+  }
+  .luxe-theme .luxe-header .luxe-logo {
+    width:min(100%,clamp(154px,12vw,215px));
+    max-width:100%;min-width:0;justify-self:start;
+  }
+  .luxe-theme .luxe-header .luxe-nav:not(.open) {
+    grid-column:2;justify-self:center;position:static;transform:none;
+    width:max-content;max-width:100%;min-width:0;margin:0;
+    flex:initial;gap:clamp(8px,1.08vw,21px);
+    justify-content:center;
+  }
+  .luxe-theme .luxe-header .luxe-nav:not(.open) .nav-link {
+    font-size:clamp(11px,.85vw,14px);
+    padding:10px 1px;flex:0 0 auto;
+  }
+}
+@media(min-width:1101px) and (max-width:1280px) {
+  .luxe-theme .luxe-header .luxe-nav:not(.open) {gap:clamp(7px,.75vw,10px)}
+  .luxe-theme .luxe-header .luxe-nav:not(.open) .nav-link {font-size:clamp(10.5px,.89vw,11.5px)}
+}
+@media(max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+  .luxe-theme .luxe-header .header-content {display:flex;height:66px;justify-content:space-between;width:min(var(--page-max),calc(100% - 2 * var(--page-gutter)));gap:12px}
+  .luxe-theme .luxe-header .menu-toggle {display:flex;flex:0 0 44px;position:relative;padding:11px 10px;justify-content:center;gap:5px;align-items:center}
+  .luxe-theme .luxe-header .menu-toggle span {display:block;width:22px;height:1.5px;transition:transform .22s ease,opacity .18s ease}
+  .luxe-theme .luxe-header .menu-toggle[aria-expanded="true"] span:nth-child(1) {transform:translateY(6.5px) rotate(45deg)}
+  .luxe-theme .luxe-header .menu-toggle[aria-expanded="true"] span:nth-child(2) {opacity:0}
+  .luxe-theme .luxe-header .menu-toggle[aria-expanded="true"] span:nth-child(3) {transform:translateY(-6.5px) rotate(-45deg)}
+  .luxe-theme .luxe-header .luxe-nav, .luxe-theme .luxe-header .luxe-nav:not(.open) {display:none}
+  .luxe-theme .luxe-header .luxe-nav.open {
+    position:absolute;
+    top:100%; right:0; left:auto; bottom:auto;
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    width:min(360px,100%); gap:2px; padding:10px 18px 14px;
+    background:#30231e; border:1px solid #a4846660; border-radius:0 0 13px 13px;
+    box-shadow:0 18px 38px #10080570; max-height:calc(100vh - 78px); max-height:calc(100svh - 78px);
+    overflow-y:auto; overscroll-behavior:contain;
+  }
+  .luxe-theme .luxe-header .luxe-nav.open .nav-link {min-height:44px; display:flex; align-items:center; font-size:14px; padding:9px 3px}
+}
+
+/* ЛР №9 — обратная связь. Самостоятельная секция, не изменяющая существующую форму заявки. */
+.luxe-theme #feedback {
+  --feedback-ink:#4a3830;
+  --feedback-muted:#776358;
+  --feedback-accent:#92664d;
+  --feedback-paper:#f2e7da;
+  padding-block:clamp(38px,5vw,76px);
+  scroll-margin-top:0;
+  background:radial-gradient(ellipse at 18% 35%,#4d382b64,transparent 65%),#261d19;
+  border-top:1px solid #a9886c30;
+  color:#f3e4d7;
+}
+#feedback .feedback-heading {margin-bottom:clamp(18px,2.6vw,32px)}
+#feedback .feedback-heading h2 {
+  font:400 clamp(36px,4.4vw,62px)/1.03 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:-.025em;
+  margin:0 0 9px;
+  color:#f3e4d7;
+}
+#feedback .feedback-heading h2 span {color:#d3a789}
+#feedback .feedback-heading > p {
+  color:#cbb6a6; font-size:clamp(13px,1.1vw,16px);line-height:1.6; margin:0;max-width:660px;
+}
+#feedback .feedback-layout {
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  border-radius:18px;overflow:hidden;
+  border:1px solid #97785d5c; box-shadow:0 22px 55px #130b0750;
+  background:#e9d9c9;
+}
+#feedback .feedback-visual {position:relative;min-width:0;overflow:hidden;background:#705443;margin:0}
+#feedback .feedback-visual > img {width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover;object-position:42% 50%}
+#feedback .feedback-form {
+  min-width:0;
+  display:flex;flex-direction:column;gap:17px;
+  padding:clamp(23px,3.3vw,48px);
+  color:var(--feedback-ink);background:linear-gradient(145deg,#f5eadf,#ebdbcb);
+  margin:0;
+}
+#feedback .feedback-form-heading h3 {font:500 clamp(28px,2.9vw,41px)/1.02 "Cormorant Garamond",Georgia,serif;color:var(--feedback-ink);margin:0 0 6px}
+#feedback .feedback-form-heading p {margin:0;font-size:13px;line-height:1.5;color:var(--feedback-muted)}
+#feedback label,#feedback legend {font:700 12px/1.4 Manrope,Arial,sans-serif;color:var(--feedback-ink);margin:0 0 5px}
+#feedback .feedback-fields {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#feedback .feedback-fields > div {min-width:0}
+#feedback .feedback-fields label {display:block}
+#feedback input[type="text"],#feedback select,#feedback textarea {
+  width:100%;max-width:100%;min-width:0;
+  background:#fffaf4;border:1px solid #cdb6a5;border-radius:9px;
+  color:var(--feedback-ink);font:500 14px/1.45 Manrope,Arial,sans-serif;
+  padding:12px;box-sizing:border-box;
+  margin:0;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+#feedback textarea {min-height:96px;resize:vertical}
+#feedback input::placeholder,#feedback textarea::placeholder {color:#8c796d;opacity:1}
+#feedback select:invalid {color:#8c796d}
+#feedback input:focus,#feedback select:focus,#feedback textarea:focus {border-color:#9d6c4c;box-shadow:0 0 0 3px #a56f4322}
+#feedback .feedback-rating {margin:0;padding:0;border:0;min-width:0}
+#feedback .feedback-rating-line {display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#feedback .feedback-stars {display:flex;align-items:center;gap:4px}
+#feedback .feedback-stars input,#feedback .feedback-sr,#feedback .feedback-honeypot {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#feedback .feedback-stars label {
+  width:39px;height:39px;display:grid;place-items:center;cursor:pointer;margin:0;
+  font:400 32px/1 Georgia,serif;color:#c5ae9a;
+  border-radius:7px;transition:color .18s,background .18s,transform .18s;
+}
+#feedback .feedback-stars label.is-filled {color:#a66c34}
+#feedback .feedback-stars label:hover {background:#d8b99845}
+#feedback .feedback-stars input:focus-visible + label {outline:2px solid #92664d;outline-offset:1px}
+#feedback #feedback-rating-caption {color:var(--feedback-muted);font-size:12px;font-weight:600}
+#feedback .feedback-message-label {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#feedback #feedback-count {color:var(--feedback-muted);font-size:11px;font-variant-numeric:tabular-nums}
+#feedback .feedback-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+#feedback .feedback-submit {
+  display:inline-flex;justify-content:space-between;align-items:center;gap:25px;
+  border:1px solid #7d523b;border-radius:9px;
+  padding:13px 18px;min-height:47px;background:#5b3d2c;color:#fff5e9;
+  box-shadow:0 7px 18px #5b3d2c34;font:700 13px/1.35 Manrope,Arial,sans-serif;
+  cursor:pointer;transition:background .22s,box-shadow .22s;white-space:normal;text-align:left;
+}
+#feedback .feedback-submit:hover:not(:disabled) {background:#704c35;box-shadow:0 8px 22px #5b3d2c4c}
+#feedback .feedback-submit:disabled {opacity:.68;cursor:wait}
+#feedback .feedback-submit:focus-visible,#feedback .feedback-test-panel button:focus-visible {outline-color:#885b40}
+#feedback .feedback-private {font-size:11px;line-height:1.5;color:var(--feedback-muted)}
+#feedback .feedback-status {margin:0;font-size:13px;line-height:1.5}
+#feedback .feedback-status:empty {display:none}
+#feedback .feedback-status:not(:empty) {border-radius:8px;padding:10px 13px}
+#feedback .feedback-status[data-state="pending"] {background:#e4cdb8;color:#70492c}
+#feedback .feedback-status[data-state="success"] {background:#e2e7d6;color:#435131;border:1px solid #a9b095}
+#feedback .feedback-status[data-state="error"] {background:#f6d9d2;color:#8c382f;border:1px solid #d9a99f}
+#feedback .feedback-test-panel {border-top:1px solid #cfb9a7;padding-top:11px;color:var(--feedback-muted);font-size:11px}
+#feedback .feedback-test-panel p {font-size:11px;line-height:1.5;margin:0 0 7px}
+#feedback .feedback-test-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#feedback .feedback-test-panel button {border:0;background:transparent;color:#704931;font:700 11px/1.5 Manrope,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:4px 0;cursor:pointer}
+#feedback .feedback-test-panel button:disabled {opacity:.45;cursor:default}
+@media(max-width:1000px){
+  #feedback .feedback-layout {grid-template-columns:minmax(0,.69fr) minmax(0,1.31fr)}
+  #feedback .feedback-form {padding:25px;gap:14px}
+}
+@media(max-width:680px){
+  #feedback {padding-block:32px}
+  #feedback .feedback-layout {grid-template-columns:1fr;border-radius:13px}
+  #feedback .feedback-visual {height:clamp(145px,36vw,225px)}
+  #feedback .feedback-visual > img {object-position:50% 58%}
+  #feedback .feedback-form {padding:18px;gap:13px}
+  #feedback .feedback-fields {gap:10px}
+  #feedback input[type="text"],#feedback select,#feedback textarea {font-size:16px;padding:10px 9px}
+  #feedback .feedback-actions {gap:8px}
+  #feedback .feedback-submit {width:100%;justify-content:space-between}
+  #feedback .feedback-private {font-size:11px}
+  #feedback .feedback-stars {gap:2px}
+  #feedback .feedback-stars label {width:36px}
+}
+@media(max-width:420px){
+  #feedback .feedback-fields {grid-template-columns:1fr}
+  #feedback .feedback-rating-line {gap:1px 10px}
+  #feedback .feedback-form {padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #feedback *, .luxe-header .menu-toggle span {transition:none!important}
+}
+
+#feedback .feedback-test-examples {margin-top:10px;border:1px solid #cfb9a7;border-radius:8px;padding:10px 12px;background:#f8eee580}
+#feedback .feedback-test-examples summary {font-weight:700;color:#704931;cursor:pointer}
+#feedback .feedback-test-examples p {margin:8px 0}
+#feedback .feedback-test-examples ol {padding-left:22px;margin:0}
+#feedback .feedback-test-examples li {padding:8px 0;border-top:1px solid #decabc}
+#feedback .feedback-test-examples li strong,#feedback .feedback-test-examples li small {display:block}
+#feedback .feedback-test-examples li small {font-size:11px;line-height:1.5}
+
+/* Карусель отзывов — визуально самостоятельная секция в тёплых тонах сайта. */
+#feedback .reviews-section {
+  margin-top:clamp(38px,6vw,84px);
+  min-width:0;
+  padding:0;
+}
+#feedback .reviews-heading {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  margin-bottom:clamp(15px,2vw,25px);
+}
+#feedback .reviews-heading h2 {
+  font:400 clamp(32px,4vw,55px)/1.08 "Cormorant Garamond",Georgia,serif;
+  color:#f3e4d7;letter-spacing:-.02em;margin:0 0 7px;
+}
+#feedback .reviews-heading h2 span {color:#d3a789}
+#feedback .reviews-heading p {color:#bfa897;font:400 12px/1.5 Manrope,Arial,sans-serif;margin:0}
+#feedback .reviews-controls {display:flex;align-items:center;gap:9px;flex:none}
+#feedback .reviews-position {font:600 12px/1 Manrope,Arial,sans-serif;color:#e0c6ae;min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+#feedback .reviews-nav {
+  width:43px;height:43px;padding:0;display:grid;place-items:center;flex:none;
+  color:#f1d5bd;background:#3e2b22;border:1px solid #926f54;border-radius:50%;
+  font:400 25px/1 Georgia,serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+}
+#feedback .reviews-nav:not(:disabled):hover {background:#d5b293;color:#362319;border-color:#d5b293}
+#feedback .reviews-nav:disabled {opacity:.35;cursor:default}
+#feedback .reviews-nav:focus-visible,#feedback .reviews-track:focus-visible {outline:2px solid #e6c7a8;outline-offset:3px}
+#feedback .reviews-track {
+  --reviews-gap:16px;
+  display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 2 * var(--reviews-gap))/3);
+  gap:var(--reviews-gap);
+  overflow-x:auto;overflow-y:hidden;position:relative;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  padding:0;margin:0;
+  align-items:stretch;
+}
+#feedback .reviews-track::-webkit-scrollbar {display:none}
+#feedback .review-card {
+  position:relative;min-width:0;box-sizing:border-box;
+  display:flex;flex-direction:column;gap:13px;
+  border:1px solid #ac8b7161;border-radius:15px;
+  padding:clamp(19px,2.3vw,29px);
+  background:linear-gradient(145deg,#483228,#34261f);
+  box-shadow:inset 0 1px 0 #e5c29b14;
+  scroll-snap-align:start;
+}
+#feedback .review-author {display:flex;align-items:center;gap:11px;min-width:0}
+#feedback .review-avatar {
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  border-radius:50%;background:linear-gradient(135deg,#b78c67,#80583d);border:1px solid #c8a17d;
+  color:#fff4e5;font:500 23px/1 "Cormorant Garamond",Georgia,serif;
+}
+#feedback .review-author h3 {font:600 16px/1.25 Manrope,Arial,sans-serif;color:#f3e6d8;margin:0 0 3px}
+#feedback .review-topic {font:400 11px/1.35 Manrope,Arial,sans-serif;color:#d0ad91;margin:0}
+#feedback .review-stars {color:#e4bb89;letter-spacing:2px;font-size:17px;line-height:1}
+#feedback .review-star-empty {color:#92775e}
+#feedback .review-text {
+  font:400 clamp(13px,1.1vw,15px)/1.68 Manrope,Arial,sans-serif;
+  color:#ecdfd1;margin:0;
+  overflow-wrap:anywhere;
+}
+#feedback .reviews-progress {height:3px;border-radius:10px;background:#6f53428c;margin-top:16px;overflow:hidden}
+#feedback #reviews-progress-fill {height:100%;border-radius:10px;width:27%;background:#d1a680;transition:width .15s ease}
+@media(max-width:1000px){
+  #feedback .reviews-track {--reviews-gap:14px;grid-auto-columns:calc((100% - var(--reviews-gap))/2)}
+}
+@media(max-width:620px){
+  #feedback .reviews-section {margin-top:33px}
+  #feedback .reviews-heading {align-items:flex-end;gap:10px}
+  #feedback .reviews-heading h2 {font-size:31px}
+  #feedback .reviews-heading p {max-width:230px;font-size:11px}
+  #feedback .reviews-controls {gap:5px}
+  #feedback .reviews-position {min-width:36px;font-size:10px}
+  #feedback .reviews-nav {width:35px;height:35px;font-size:21px}
+  #feedback .reviews-track {--reviews-gap:12px;grid-auto-columns:100%}
+  #feedback .review-card {padding:18px;gap:10px}
+  #feedback .review-text {font-size:14px;line-height:1.6}
+}
+@media(max-width:365px){
+  #feedback .reviews-heading {display:block}
+  #feedback .reviews-controls {margin-top:10px;justify-content:flex-end}
+}
+
+/* Финальная компоновка заявок и отзывов. */
+.luxe-theme .luxe-header .luxe-nav {gap:clamp(10px,1.1vw,23px)}
+.luxe-theme .luxe-header .luxe-nav .nav-link {font-size:clamp(10px,.85vw,13px)}
+@media(min-width:1101px) and (max-width:1350px){
+  .luxe-theme .luxe-header .header-content {grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr)}
+  .luxe-theme .luxe-header .luxe-logo {width:clamp(148px,12vw,185px)}
+}
+
+/* Заявка: тёплый однотонный фон и мягкое движение света. */
+.luxe-theme #application {
+  position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 10% 90%,#9b76564d,transparent 65%),linear-gradient(120deg,#654838,#443027);
+  border:1px solid #ab8b6b;
+  padding:clamp(22px,3.2vw,48px);
+  gap:clamp(22px,4vw,60px);
+  border-radius:20px;
+  box-shadow:0 20px 60px #120b0750;
+}
+.luxe-theme #application::before {
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:radial-gradient(ellipse at 24% 31%,#d8ad7940,transparent 47%),radial-gradient(ellipse at 77% 72%,#d0a07520,transparent 51%);
+  opacity:.65;pointer-events:none;border-radius:0;
+  animation:application-light 12s ease-in-out infinite alternate;will-change:transform,opacity;
+}
+.luxe-theme #application .application-copy {position:relative;z-index:1;padding:clamp(6px,1vw,18px)}
+.luxe-theme #application .application-copy h2 {font-size:clamp(39px,3.7vw,62px);line-height:1.05;text-shadow:0 2px 10px #34231b45;margin-bottom:16px}
+.luxe-theme #application .application-copy p {color:#fae8d8;text-shadow:0 1px 6px #2a1b14;font-size:clamp(13px,1.12vw,16px);line-height:1.55;max-width:480px}
+.luxe-theme #application .application-petals {opacity:.72;z-index:0}
+.luxe-theme #application .application-form {z-index:1;background:linear-gradient(140deg,#fff4e6,#e9d4bb);border:1px solid #f8e9d6;border-radius:15px;padding:clamp(20px,2.3vw,34px);box-shadow:0 14px 40px #130b0860}
+.luxe-theme #application .application-form .form-heading {font-size:clamp(30px,2.5vw,40px);margin-bottom:14px}
+.luxe-theme #application .application-form :is(input:not(.form-honey),select,textarea) {border:1px solid #bda58f;border-radius:8px;background:#fffaf3}
+.luxe-theme #application .application-form .submit-application {min-height:49px;background:linear-gradient(100deg,#533524,#78523b);border-color:#63432f;border-radius:8px;box-shadow:0 6px 15px #69472c35}
+.luxe-theme #application .application-form .submit-application:hover {background:linear-gradient(100deg,#634329,#895f42);box-shadow:0 6px 23px #bc8a5e54}
+@media(max-width:900px){
+  .luxe-theme #application {padding:20px;gap:14px}
+  .luxe-theme #application .application-copy {padding:5px 3px 3px}
+  .luxe-theme #application .application-copy h2 {font-size:clamp(33px,5.2vw,48px);margin-bottom:7px}
+  .luxe-theme #application .application-form {padding:18px}
+}
+@media(max-width:480px){
+  .luxe-theme #application {padding:12px;gap:10px;border-radius:14px}
+  .luxe-theme #application .application-form {padding:14px}
+  .luxe-theme #application .application-form .form-heading {margin-bottom:8px;font-size:30px}
+}
+
+/* Форма отзыва: весь блок помещается в обычное окно ноутбука, без внутренней прокрутки. */
+.luxe-theme #feedback {padding-block:clamp(24px,3.4vw,46px)}
+#feedback .feedback-heading {margin-bottom:clamp(12px,1.5vw,19px)}
+#feedback .feedback-heading h2 {font-size:clamp(37px,3.5vw,55px);margin-bottom:5px}
+#feedback .feedback-heading p {font-size:clamp(13px,1vw,15px);line-height:1.4}
+#feedback .feedback-layout {background:#f2e7da;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);border-radius:18px}
+#feedback .feedback-form {padding:clamp(17px,2vw,29px);gap:12px;background:linear-gradient(138deg,#fff5e9,#eadac6);box-shadow:none}
+#feedback .feedback-form-heading h3 {font-size:clamp(28px,2.55vw,37px);margin-bottom:4px}
+#feedback .feedback-form-heading p {font-size:12px;line-height:1.4}
+#feedback .feedback-stars label {width:35px;height:34px;font-size:30px}
+#feedback .feedback-rating-line {gap:5px 10px}
+#feedback .feedback-fields {gap:12px}
+#feedback .feedback-fields label,#feedback .feedback-message-label label,#feedback legend {margin-bottom:4px}
+#feedback input[type="text"],#feedback select,#feedback textarea {padding:9px 11px;min-height:41px}
+#feedback textarea {min-height:77px;resize:vertical}
+#feedback .feedback-actions {display:block}
+#feedback .feedback-submit {width:100%;min-height:44px;text-align:center;justify-content:center;border-radius:8px;padding:10px 15px;background:linear-gradient(100deg,#533524,#78523b)}
+#feedback .feedback-submit:hover:not(:disabled) {background:linear-gradient(100deg,#634329,#895f42)}
+#feedback .feedback-status:not(:empty) {padding:8px 11px;line-height:1.4}
+#feedback .feedback-status[data-state="success"] {background:#e2ebdb;color:#365a36;border-color:#9eb69a;font-weight:600}
+@media(max-width:1050px) and (min-width:681px){
+ #feedback .feedback-layout {grid-template-columns:minmax(0,.69fr) minmax(0,1.31fr)}
+ #feedback .feedback-form {padding:20px;gap:10px}
+}
+@media(max-width:680px){
+  .luxe-theme #feedback {padding-block:20px}
+  #feedback .feedback-layout {grid-template-columns:1fr;border-radius:13px}
+  #feedback .feedback-visual {height:clamp(105px,25vw,155px)}
+  #feedback .feedback-heading h2 {font-size:35px;margin-bottom:4px}
+  #feedback .feedback-heading {margin-bottom:11px}
+  #feedback .feedback-heading p {font-size:12px}
+  #feedback .feedback-form {padding:14px;gap:9px}
+  #feedback .feedback-form-heading h3 {font-size:29px}
+  #feedback .feedback-fields {grid-template-columns:1fr 1fr;gap:8px}
+  #feedback .feedback-fields label {font-size:11px}
+  #feedback input[type="text"],#feedback select,#feedback textarea {font-size:16px;padding:8px;min-height:40px}
+  #feedback textarea {min-height:75px}
+  #feedback .feedback-stars label {width:34px;height:32px}
+}
+@media(max-width:360px){
+  #feedback .feedback-fields {grid-template-columns:1fr}
+  #feedback .feedback-visual {height:100px}
+}
+@media(max-width:680px) and (max-height:710px){
+  #feedback .feedback-visual {display:none}
+  #feedback .feedback-form {gap:8px}
+  #feedback .feedback-heading h2 {font-size:31px}
+  #feedback .feedback-heading p {font-size:11px}
+}
+@media(max-width:1100px) and (hover:none){
+ .luxe-theme .luxe-header .luxe-nav .nav-link {font-size:14px}
+}
+
+/* Архитектурная карусель: фасады домов, созданные с помощью CSS. */
+#feedback .reviews-section {
+  margin-top:clamp(40px,5.5vw,76px);
+  padding-top:clamp(20px,2.5vw,34px);
+  border-top:1px solid #a584642d;
+}
+#feedback .reviews-heading {margin-bottom:clamp(15px,2.2vw,27px)}
+#feedback .reviews-heading p.reviews-provenance {font-size:11px;color:#c5ad98}
+#feedback .reviews-track {
+  --reviews-gap:clamp(13px,1.7vw,24px);
+  align-items:stretch;
+  cursor:grab;
+  padding:2px 0 7px;
+}
+#feedback .reviews-track.is-dragging {cursor:grabbing;scroll-snap-type:none;user-select:none}
+#feedback .review-card {
+  padding:0;gap:0;border:0;
+  background:transparent;box-shadow:none;border-radius:0;
+  min-width:0;overflow:visible;
+}
+#feedback .review-card {
+  --roof:#a47754;
+  --roof-dark:#73513b;
+  --plaster:#f4e4cf;
+  --plaster-shadow:#e5cfb4;
+  --frame:#9a754f;
+  isolation:isolate;
+  filter:drop-shadow(0 9px 9px #170d0840);
+}
+#feedback .review-card.house-style-2 {
+  --roof:#ad9071;--roof-dark:#765b44;--plaster:#f5e9d9;--plaster-shadow:#e6d4bc;--frame:#967653;
+}
+#feedback .review-card.house-style-3 {
+  --roof:#94766a;--roof-dark:#614a40;--plaster:#f3e2d2;--plaster-shadow:#e3c9b4;--frame:#8d6952;
+}
+#feedback .review-roof {
+  position:relative;
+  height:clamp(96px,10.3vw,139px);
+  width:100%;
+  isolation:isolate;
+  overflow:visible;
+  flex-shrink:0;
+}
+/* Труба, скаты, фронтон и мансардное окно — без изображений. */
+#feedback .review-chimney {
+  position:absolute;z-index:0;right:15%;width:8%;min-width:18px;height:49%;bottom:29%;
+  background:repeating-linear-gradient(0deg,transparent 0 11px,#563c2922 11px 12px),linear-gradient(90deg,#b0957b,#7e5e49);
+  border-top:5px solid var(--roof-dark);border-radius:2px 2px 0 0;
+  box-shadow:inset -4px 0 #39271b20;
+}
+#feedback .review-roof::before {
+  content:"";position:absolute;z-index:1;inset:0;
+  clip-path:polygon(50% 0,100% 90%,100% 100%,50% 11%,0 100%,0 90%);
+  background:repeating-linear-gradient(86deg,transparent 0 16px,#3621172a 17px 18px),linear-gradient(120deg,var(--roof),var(--roof-dark));
+}
+#feedback .review-gable {
+  position:absolute;z-index:0;inset:7px 12px 0;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(145deg,var(--plaster),var(--plaster-shadow));
+}
+#feedback .review-roof::after {
+  content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:7px;
+  border-radius:2px;background:linear-gradient(180deg,var(--roof),var(--roof-dark));
+  box-shadow:0 3px 4px #35221956;
+}
+#feedback .review-attic {
+  position:absolute;z-index:2;left:50%;bottom:12px;
+  width:clamp(27px,3vw,36px);height:clamp(32px,3.4vw,44px);
+  transform:translateX(-50%);
+  border:3px solid var(--frame);border-radius:50% 50% 3px 3px;
+  box-shadow:0 0 0 2px #fff2dc80,inset 0 0 9px #6b47204a;
+  background:linear-gradient(90deg,transparent 46%,var(--frame) 46%,var(--frame) 54%,transparent 54%),linear-gradient(0deg,transparent 47%,var(--frame) 47%,var(--frame) 54%,transparent 54%),linear-gradient(160deg,#dec098,#ad8a63);
+  transition:background .4s ease,box-shadow .4s ease;
+}
+#feedback .review-card.is-visible .review-attic,
+#feedback .review-card:hover .review-attic {
+  background:linear-gradient(90deg,transparent 46%,var(--frame) 46%,var(--frame) 54%,transparent 54%),linear-gradient(0deg,transparent 47%,var(--frame) 47%,var(--frame) 54%,transparent 54%),linear-gradient(160deg,#fff1ce,#e6b979);
+  box-shadow:0 0 0 2px #fff2dc80,0 0 17px #ffda9c85,inset 0 0 8px #ffdb9690;
+}
+#feedback .review-body {
+  display:flex;flex-direction:column;gap:12px;flex:1;
+  position:relative;
+  min-width:0;margin:0 12px;padding:clamp(17px,1.9vw,26px);
+  border:1px solid #d5b899;border-top:0;border-bottom:5px solid #ad8967;
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(105deg,var(--plaster),var(--plaster-shadow));
+  box-shadow:inset 4px 0 #fff7e968,inset -4px 0 #87614319,inset 0 4px 8px #6d4d3822;
+}
+#feedback .review-body::after {
+  content:"";position:absolute;bottom:-7px;left:-5px;right:-5px;
+  height:5px;border-radius:2px;background:linear-gradient(180deg,#c6a786,#8b684d);
+}
+#feedback .review-avatar {
+  background:linear-gradient(135deg,#ae7951,#714b34);border:1px solid #bd926b;
+  color:#fff3e0;box-shadow:0 2px 8px #714b3428;
+}
+#feedback .review-author h3 {color:#3f2e24;font-size:17px}
+#feedback .review-topic {color:#765a43;font-size:11px}
+#feedback .review-stars {color:#a57b40;font-size:18px;letter-spacing:2px}
+#feedback .review-star-empty {color:#c8ad8a}
+#feedback .review-text {color:#49392e;font:400 clamp(13px,1.06vw,15px)/1.65 Manrope,Arial,sans-serif}
+#feedback .reviews-nav {color:#f8e3c8;background:#4f3727;border:1px solid #b38c67}
+#feedback .reviews-nav:not(:disabled):hover {background:#d5b293;color:#342216}
+#feedback .reviews-pagination {
+  display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1vw,13px);
+  margin-top:17px;
+}
+#feedback .reviews-window {
+  position:relative;width:clamp(16px,2.1vw,30px);height:32px;
+  padding:0;border:0;background:none;cursor:pointer;opacity:.65;
+  transition:opacity .18s ease,transform .18s ease;
+}
+#feedback .reviews-window::before {
+  content:"";position:absolute;left:4px;right:4px;top:6px;bottom:6px;
+  border:1px solid #c6a17d;border-radius:7px 7px 2px 2px;
+  background:linear-gradient(90deg,transparent 46%,#c6a17d 46%,#c6a17d 54%,transparent 54%),linear-gradient(0deg,transparent 48%,#c6a17d 48%,#c6a17d 52%,transparent 52%),#38281f;
+}
+#feedback .reviews-window.is-visible {opacity:1}
+#feedback .reviews-window.is-visible::before {background:linear-gradient(90deg,transparent 46%,#845e3d 46%,#845e3d 54%,transparent 54%),linear-gradient(0deg,transparent 48%,#845e3d 48%,#845e3d 52%,transparent 52%),#e5b777;box-shadow:0 0 13px #d7a15665}
+#feedback .reviews-window:hover {opacity:1;transform:translateY(-2px)}
+#feedback .reviews-window:focus-visible {outline:2px solid #f1d7bf;outline-offset:0;border-radius:5px}
+@media(max-width:1000px){
+ #feedback .review-roof {height:clamp(96px,14vw,135px)}
+}
+@media(max-width:620px){
+ #feedback .review-roof {height:clamp(97px,26vw,130px)}
+ #feedback .review-body {padding:17px;gap:9px;margin:0 10px}
+ #feedback .reviews-pagination {gap:4px;margin-top:9px}
+ #feedback .reviews-window {width:24px;height:30px}
+ #feedback .reviews-window::before {left:5px;right:5px}
+ #feedback .reviews-track {cursor:default}
+}
+@media(prefers-reduced-motion:reduce){
+ #feedback .reviews-window,#feedback .review-attic {transition:none}
+ .luxe-theme #application::before {animation:none;will-change:auto}
+}
+/* Запас за границами карточки устраняет полосу при движении светового слоя. */
+.luxe-theme #application::before {width:auto;height:auto;inset:-25%;background:radial-gradient(ellipse at 35% 38%,#d8ad7940,transparent 48%),radial-gradient(ellipse at 68% 65%,#d0a07520,transparent 48%)}
+@media(max-width:1100px), (max-width:1366px) and (hover:none) and (pointer:coarse) {
+  .luxe-theme .luxe-header .luxe-nav .nav-link {font-size:14px}
+}
+
+/* Мягкое движение тёплого рассеянного света на фоне заявки. */
+@keyframes application-light {
+  0% {transform:translate3d(-4%,-3%,0);opacity:.55}
+  55% {transform:translate3d(2%,2%,0);opacity:.83}
+  100% {transform:translate3d(4%,3%,0);opacity:.65}
+}
+#feedback .reviews-track {padding-bottom:15px}
+@media(max-width:620px){#feedback .reviews-pagination {gap:2px}}
+
+/* Стабильная форма: декоративный фон не участвует во вводе и прокрутке. */
+.luxe-theme #application { transform:none; animation:none; transition:none; }
+.luxe-theme #application::before { animation-play-state:paused; will-change:auto; }
+.luxe-theme #application.application-motion-running::before { animation-play-state:running; will-change:transform,opacity; }
+.luxe-theme #application .application-petals { transform:none; transition:none; contain:layout paint style; }
+.luxe-theme #application .application-petals,
+.luxe-theme #application .application-petals * { pointer-events:none; user-select:none; }
+.luxe-theme #application .petal img { filter:none; }
+.luxe-theme #application .application-form {
+  position:relative; z-index:2; min-width:0; max-width:100%; transform:none;
+  transition:none; isolation:isolate; align-self:center;
+}
+.luxe-theme #application .application-form :is(input:not(.form-honey), select, textarea) {
+  position:relative; min-width:0; max-width:100%; transition:border-color .15s ease, box-shadow .15s ease;
+  scroll-margin-block:90px 20px;
+}
+.luxe-theme #application .application-form :is(input:not(.form-honey), select, textarea):focus {
+  outline:2px solid #a77a50; outline-offset:1px;
+}
+.luxe-theme #application .application-form textarea { resize:vertical; max-height:280px; }
+.luxe-theme #application .submit-application { transform:none !important; }
+.luxe-theme #application .submit-application:disabled { cursor:wait; transform:none !important; }
+.luxe-theme #application .form-hint[data-state="info"] { background:#fff6eb; color:#4d3629; }
+@media(max-width:620px) {
+  .luxe-theme #application .application-form :is(input:not(.form-honey),select,textarea) { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .luxe-theme #application::before { animation:none; }
+}
+
+/* ЛР №10. Отзывы: анимированный свет вместо фотографии.
+   Двигаются только transform и opacity; форма не меняет положение. */
+#feedback .feedback-layout {
+  position:relative; isolation:isolate;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  align-items:center;
+  gap:clamp(22px,4vw,60px);
+  padding:clamp(22px,3.2vw,48px);
+  background:radial-gradient(ellipse at 8% 85%,#ac855b38,transparent 64%),linear-gradient(120deg,#654838,#443027);
+  border:1px solid #ab8b6b; border-radius:20px;
+  box-shadow:0 20px 60px #120b0750;
+}
+#feedback .feedback-visual {
+  position:relative; display:flex; align-items:center; min-width:0;
+  height:auto; min-height:clamp(265px,25vw,390px); padding:clamp(6px,1vw,18px);
+  background:none; overflow:visible; isolation:isolate; z-index:1;
+}
+#feedback .feedback-heading {
+  position:relative; z-index:1; width:100%; margin:0;
+}
+#feedback .feedback-heading h2 {
+  font:400 clamp(45px,4.3vw,72px)/1.04 "Cormorant Garamond",Georgia,serif;
+  color:#fff0df; margin:0 0 14px; letter-spacing:-.025em;
+}
+#feedback .feedback-heading h2 span {display:block;color:#e0b98e;font-style:italic}
+#feedback .feedback-heading p {color:#fae8d8;max-width:450px;line-height:1.6;font-size:clamp(14px,1.12vw,17px)}
+/* Прозрачный слой на весь блок: края отдельного квадрата не рисуются. */
+#feedback .feedback-ambient {
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  contain:layout paint style;border-radius:inherit;background:transparent;
+}
+#feedback .feedback-spark {
+  position:absolute;left:var(--x);top:var(--y);color:#f7d5a0;
+  font:400 var(--size,24px)/1 Georgia,serif;opacity:var(--alpha,.75);
+  text-shadow:0 0 9px #edc08575;
+  animation:feedback-spark-drift var(--duration,9s) var(--delay,-2s) ease-in-out infinite;
+  animation-play-state:paused;user-select:none;
+}
+#feedback .feedback-spark-1 {--x:8%;--y:12%;--size:30px;--alpha:.75;--duration:10s;--delay:-2s;--dx:38px;--dy:-24px}
+#feedback .feedback-spark-2 {--x:29%;--y:11%;--size:39px;--alpha:.7;--duration:13s;--delay:-6s;--dx:-35px;--dy:28px}
+#feedback .feedback-spark-3 {--x:42%;--y:35%;--size:23px;--alpha:.64;--duration:9s;--delay:-3s;--dx:20px;--dy:-36px}
+#feedback .feedback-spark-4 {--x:36%;--y:84%;--size:34px;--alpha:.65;--duration:12s;--delay:-8s;--dx:-32px;--dy:-23px}
+#feedback .feedback-spark-5 {--x:10%;--y:88%;--size:19px;--alpha:.65;--duration:10s;--delay:-7s;--dx:35px;--dy:-36px}
+#feedback .feedback-spark-6 {--x:19%;--y:6%;--size:16px;--alpha:.56;--duration:8s;--delay:-5s;--dx:-20px;--dy:22px}
+#feedback .feedback-spark-7 {--x:90%;--y:4%;--size:18px;--alpha:.65;--duration:11s;--delay:-3s;--dx:26px;--dy:30px}
+#feedback .feedback-spark-8 {--x:96%;--y:82%;--size:28px;--alpha:.68;--duration:12s;--delay:-3s;--dx:-18px;--dy:-28px}
+#feedback .feedback-spark-9 {--x:66%;--y:94%;--size:24px;--alpha:.63;--duration:13s;--delay:-4s;--dx:-22px;--dy:-20px}
+#feedback .feedback-spark-10 {--x:46%;--y:92%;--size:16px;--alpha:.61;--duration:10s;--delay:-6s;--dx:-25px;--dy:-15px}
+#feedback .feedback-glowing-stars {
+  display:flex;align-items:center;gap:clamp(6px,1.2vw,16px);margin-top:clamp(17px,2vw,28px);
+  color:#e9bd87;font:400 clamp(22px,2.4vw,37px)/1 Georgia,serif;
+}
+#feedback .feedback-glowing-stars span {
+  display:block;text-shadow:0 0 12px #edc08540;
+  animation:feedback-star-glow 5s ease-in-out infinite;
+  animation-play-state:paused;
+}
+#feedback .feedback-glowing-stars span:nth-child(2){animation-delay:-.75s}
+#feedback .feedback-glowing-stars span:nth-child(3){animation-delay:-1.5s}
+#feedback .feedback-glowing-stars span:nth-child(4){animation-delay:-2.25s}
+#feedback .feedback-glowing-stars span:nth-child(5){animation-delay:-3s}
+#feedback .feedback-motion-running .feedback-spark,
+#feedback .feedback-motion-running .feedback-glowing-stars span {animation-play-state:running}
+@keyframes feedback-spark-drift {
+  0%,100%{transform:translate3d(0,8px,0) rotate(-15deg) scale(.8);opacity:.28}
+  28%{transform:translate3d(var(--dx),var(--dy),0) rotate(18deg) scale(1.08);opacity:var(--alpha,.75)}
+  63%{transform:translate3d(calc(var(--dx) * .4),calc(var(--dy) * -.35),0) rotate(35deg) scale(.94);opacity:.47}
+}
+@keyframes feedback-star-glow {0%,100%{transform:translate3d(0,0,0) scale(.92);opacity:.68}25%{transform:translate3d(0,-7px,0) scale(1.1);opacity:1}60%{transform:translate3d(0,0,0) scale(1);opacity:.85}}
+#feedback .feedback-form {
+  position:relative;z-index:2;min-width:0;
+  border:1px solid #f8e9d6;border-radius:15px;
+  padding:clamp(20px,2.3vw,34px);
+  background:linear-gradient(140deg,#fff4e6,#e9d4bb);
+  box-shadow:0 14px 40px #130b0860;
+}
+#feedback .feedback-invalid {border-color:#ad5148!important;box-shadow:0 0 0 2px #ad514820!important}
+#feedback .review-text {
+  text-align:justify; text-align-last:left; hyphens:auto; overflow-wrap:break-word;
+  min-width:0;
+}
+@media(max-width:900px) {
+  #feedback .feedback-layout {grid-template-columns:1fr;gap:14px;padding:20px}
+  #feedback .feedback-visual {display:flex;height:auto;min-height:0;padding:12px 3px}
+  #feedback .feedback-heading h2 {font-size:clamp(34px,6vw,48px);margin-bottom:7px}
+  #feedback .feedback-heading h2 span {display:inline}
+  #feedback .feedback-heading p {max-width:100%}
+  #feedback .feedback-glowing-stars {margin-top:12px;font-size:25px}
+  #feedback .feedback-form {padding:18px}
+}
+@media(max-width:480px) {
+  #feedback .feedback-layout {padding:12px;gap:10px;border-radius:14px}
+  #feedback .feedback-visual {display:flex;height:auto;padding:7px 3px 4px;min-height:0}
+  #feedback .feedback-heading h2 {font-size:clamp(31px,8vw,41px)}
+  #feedback .feedback-heading p {font-size:13px}
+  #feedback .feedback-glowing-stars {font-size:20px;gap:8px;margin-top:9px}
+  #feedback .feedback-form {padding:14px}
+  #feedback .feedback-fields {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  #feedback .feedback-spark,#feedback .feedback-glowing-stars span {animation:none!important}
+}
+
+@media(max-width:900px) {
+  #feedback .feedback-spark-1 {--x:5%;--y:3%;--size:19px}
+  #feedback .feedback-spark-2 {--x:74%;--y:5%;--size:25px}
+  #feedback .feedback-spark-3 {--x:90%;--y:11%;--size:17px}
+  #feedback .feedback-spark-4 {--x:65%;--y:18%;--size:21px}
+  #feedback .feedback-spark-5 {--x:4%;--y:16%;--size:14px}
+  #feedback .feedback-spark-6 {--x:48%;--y:4%;--size:13px}
+}
+
